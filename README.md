@@ -31,8 +31,8 @@ Usuário → HTTPS → nginx (innersoft.com.br) → frontend estático
 
 | Serviço | Host | Detalhe |
 |---------|------|---------|
-| Backend FastAPI | 165.232.140.143 | porta 7071, systemd `chama-ja.service` |
-| Nginx | 165.232.140.143 | proxy reverso + arquivos estáticos |
+| Backend FastAPI | <host-da-vps> | porta 7071, systemd `chama-ja.service` |
+| Nginx | <host-da-vps> | proxy reverso + arquivos estáticos |
 | Kokoro TTS | 147.79.86.7 | Docker `kokoro-tts`, porta 8880 |
 | Banco | localhost (VPS) | MariaDB, banco `chamador` |
 
@@ -188,24 +188,24 @@ Ou use `./gerenciar.sh start` para subir todos os serviços de uma vez.
 
 ## Credenciais de teste (seed)
 
-| Perfil | Email | Senha |
-|--------|-------|-------|
-| Admin | admin@ferreiracosta.com.br | admin123 |
-| Operador | amanda@ferreiracosta.com.br | amanda123 |
+Use contas de teste criadas exclusivamente no ambiente local. Não publique senhas nem habilite contas de teste em produção.
 
 ---
 
 ## Deploy na VPS
 
-Ver [`.claude/commands/deploy.md`](.claude/commands/deploy.md) para o fluxo completo.
+Ver [`.claude/commands/deploy.md`](.claude/commands/deploy.md) para o fluxo completo. Configure `chama-ja-vps` como alias no SSH local, confirme a chave do servidor e execute os comandos `sudo` dentro de uma sessão SSH interativa.
 
 ```bash
-# Sync arquivo e reiniciar backend
-rsync -avz -e "ssh -i ~/.ssh/id_ed25519_vps" arquivo.py cbruno@165.232.140.143:/home/bruno/chama-ja/...
-echo 'cbruno22' | sudo -S systemctl restart chama-ja.service
+# Na máquina local: sincronize e abra a sessão SSH
+rsync -avz arquivo.py chama-ja-vps:~/chama-ja/caminho/arquivo.py
+ssh chama-ja-vps
+
+# Na VPS: reinicie o backend
+sudo systemctl restart chama-ja.service
 
 # Reload nginx
-echo 'cbruno22' | sudo -S nginx -t && echo 'cbruno22' | sudo -S systemctl reload nginx
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ---

@@ -40,3 +40,6 @@ kokoro/old_project/node_modules/
 kokoro/audio_output/
 kokoro/.venv/
 kokoro/venv/
+
+# Credenciais provisionadas para agentes de impressão
+/deploy/print-agent/*-agent-token.txt

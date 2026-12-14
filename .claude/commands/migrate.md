@@ -2,18 +2,15 @@
 
 Execute migrations e seed no banco de dados da VPS.
 
-## Pré-requisito: obter EDGE_DEVICE_TOKEN
+## Pré-requisito
 
-```bash
-ssh -i ~/.ssh/id_ed25519_vps -o StrictHostKeyChecking=no cbruno@165.232.140.143 \
-  "grep EDGE_DEVICE_TOKEN /home/bruno/chama-ja/.env"
-```
+Use o alias SSH do ambiente autorizado e mantenha a verificação da chave do servidor. Os comandos leem o token na VPS sem exibi-lo. Rode seed e reset somente em ambiente descartável, nunca em produção.
 
 ## Rodar migrations (sem reset)
 
 ```bash
-ssh -i ~/.ssh/id_ed25519_vps -o StrictHostKeyChecking=no cbruno@165.232.140.143 \
-  "TOKEN=\$(grep EDGE_DEVICE_TOKEN /home/bruno/chama-ja/.env | cut -d= -f2) && \
+ssh chama-ja-vps \
+  "TOKEN=\$(grep '^EDGE_DEVICE_TOKEN=' \$HOME/chama-ja/.env | cut -d= -f2-) && \
    curl -s -X POST 'http://localhost:7071/admin/migrate?reset=0' \
      -H \"Authorization: Bearer \$TOKEN\" | python3 -m json.tool"
 ```
@@ -21,8 +18,8 @@ ssh -i ~/.ssh/id_ed25519_vps -o StrictHostKeyChecking=no cbruno@165.232.140.143 
 ## Rodar seed
 
 ```bash
-ssh -i ~/.ssh/id_ed25519_vps -o StrictHostKeyChecking=no cbruno@165.232.140.143 \
-  "TOKEN=\$(grep EDGE_DEVICE_TOKEN /home/bruno/chama-ja/.env | cut -d= -f2) && \
+ssh chama-ja-vps \
+  "TOKEN=\$(grep '^EDGE_DEVICE_TOKEN=' \$HOME/chama-ja/.env | cut -d= -f2-) && \
    curl -s -X POST 'http://localhost:7071/admin/seed' \
      -H \"Authorization: Bearer \$TOKEN\" | python3 -m json.tool"
 ```
@@ -30,8 +27,8 @@ ssh -i ~/.ssh/id_ed25519_vps -o StrictHostKeyChecking=no cbruno@165.232.140.143 
 ## Reset completo (CUIDADO: apaga todos os dados)
 
 ```bash
-ssh -i ~/.ssh/id_ed25519_vps -o StrictHostKeyChecking=no cbruno@165.232.140.143 \
-  "TOKEN=\$(grep EDGE_DEVICE_TOKEN /home/bruno/chama-ja/.env | cut -d= -f2) && \
+ssh chama-ja-vps \
+  "TOKEN=\$(grep '^EDGE_DEVICE_TOKEN=' \$HOME/chama-ja/.env | cut -d= -f2-) && \
    curl -s -X POST 'http://localhost:7071/admin/migrate?reset=1' \
      -H \"Authorization: Bearer \$TOKEN\" | python3 -m json.tool"
 ```
@@ -39,5 +36,5 @@ ssh -i ~/.ssh/id_ed25519_vps -o StrictHostKeyChecking=no cbruno@165.232.140.143 
 ## Banco de dados
 
 - DB: `chamador` (MariaDB local na VPS)
-- User: `chamador` / `Cham@d0r2026`
+- Credenciais: configure no ambiente da VPS; não registre valores no repositório.
 - Migrations em: `backend/edge/migrations/001–017+`

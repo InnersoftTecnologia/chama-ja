@@ -26,7 +26,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 - **Admin Tenant** — novo card **"Destaque Preferencial"** na aba Configurações com toggle Ativado/Desativado; persiste via `/tenant/tv-settings`
 
 #### Autenticação unificada
-- **Senha `admin123` hardcoded removida** do campo senha do `admin-tenant/index.html` — ambas as telas de login (`/fcosta-gus/` e `/fcosta-gus/admin/`) usam agora a mesma fonte de verdade: tabela `tenant_users` no MySQL
+- **Senha de teste fixa removida** do campo senha do `admin-tenant/index.html` — ambas as telas de login (`/fcosta-gus/` e `/fcosta-gus/admin/`) usam agora a mesma fonte de verdade: tabela `tenant_users` no MySQL
 - Script `scripts/set_admin_password.py` executado na VPS para definir senha como `admin` para o tenant `fcosta-gus`
 
 #### Redesign do Totem (tablet + acessibilidade)
